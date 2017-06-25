@@ -17,7 +17,7 @@ Any column in a query could be defined as a `QueryableDisplayField` with `$field
 * `setQueryClause` and `setRawQueryClause` controls the expression used for filtering in `where` or `having`. For example, if `concat(name,' ',surname)` is selected, it must be defined as the query clause. It defaults to the field name. `setRawQueryClause` is used for raw statements (like the concat example). it is wrapped in `DB::raw`.
 * `setOrderClause` or `setRawOrderClause` does the same for the orderBy clause. It defaults to the field name.
 * `canQuery` and `canOrder` defines whether these operations are possible.
-* `addFilterListItem`  adds the values to a filter list, useful for `enum` or `boolean` data types. ** Please note it currently does not replace the value during selection. This must be done client side. **
+* `addFilterListItem`  adds the values to a filter list, useful for `enum` or `boolean` data types.  **Please note it currently does not replace the value during selection. This must be done client side.**
 * setFilterListQuery populates the FilterList from a query. It takes `$filterListQueryLocalKey, $filterListQueryPrimaryKey, $filterListQueryDescriptor` additional params.
 * There are other methods like `setShortLabel`, `setLevelOfDetail(number)`
 ```php
@@ -41,6 +41,8 @@ Any column in a query could be defined as a `QueryableDisplayField` with `$field
 ```
 
 ## Model Attributes
+`ModelDisplayField` extends `QueryableDisplayField` and is mainly used where the Query type is an Eloquent Builder.
+
 ```php
 ->addField((new ModelDisplayField('email','text','Email'))
                 ->setOrderClause('email')
@@ -49,6 +51,8 @@ Any column in a query could be defined as a `QueryableDisplayField` with `$field
             )
 ```
 ## Model Relationships
+`ModelDisplayField` can also include relations as columns. Any relations are supported. They will be queried appropriately too. Specify `addRelationship`.
+
 ```php
 ->addField(
                 (new ModelDisplayField('companyname','text','Company name'))
@@ -56,6 +60,9 @@ Any column in a query could be defined as a `QueryableDisplayField` with `$field
                         ->setFilterListQuery(Fakecompany::query(),'fakecompanyid','fakecompanyid','companyname')
             )
 ```
+* **Please note that `orderBy` is not possible for these relationship column types** 
+* Also, for very large record sets it would be better to use `join` and specify them manually as `QueryableDisplayField`. * The display itself should be handled client side (aggregation etc.)
+
 ## Accessors in Models
 ```php
 
