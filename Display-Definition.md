@@ -68,6 +68,195 @@ Any column in a query could be defined as a `QueryableDisplayField` with `$field
 
 ```
 
+# Value modifier closure
+Specify a function that gets called on each record after the data is selected.
+```php
+->setValueModifierClosure(function($record){
+                $record->name.='!';
+                return $record;
+            });
+```
+
+# Page size options
+
+# Example
+
+```php
+$def=new DisplayDefinition($query);
+        
+        $def->addField(new QueryableDisplayField('name','text','Name'))
+            ->addField((new QueryableDisplayField('isadmin','boolean','Admin'))
+                        ->addFilterListItem(0,'No')
+                        ->addFilterListItem(1,'Yes')
+
+
+            )
+            ->addField((new ModelDisplayField('email','text','Email'))
+                        ->setOrderClause('email')
+            )
+            ->addField(
+                (new ModelDisplayField('companyname','text','Company name'))
+                        ->addRelationship('company')
+                        ->setFilterListQuery(Fakecompany::query(),'fakecompanyid','fakecompanyid','companyname')
+            )->setValueModifierClosure(function($record){
+                $record->name.='!';
+                return $record;
+            });
+```
+
+results in
+
+```json
+{
+    "pageSizeOptions": [
+        20,
+        50,
+        100
+    ],
+    "fields": {
+        "name": {
+            "isAggregate": false,
+            "queryClause": "name",
+            "isQueryClauseRaw": false,
+            "canQuery": true,
+            "queryOperators": [],
+            "defaultQueryOperator": null,
+            "orderClause": "name",
+            "isOrderClauseRaw": false,
+            "canOrder": true,
+            "filterList": [],
+            "filterListQuery": null,
+            "filterListQueryLocalKey": null,
+            "filterListQueryPrimaryKey": null,
+            "filterListQueryDescriptor": null,
+            "fieldId": "name",
+            "fieldAccessPath": [
+                "name"
+            ],
+            "levelOfDetail": 1,
+            "width": 50,
+            "fieldName": "name",
+            "dataType": "text",
+            "label": "Name",
+            "shortLabel": null
+        },
+        "isadmin": {
+            "isAggregate": false,
+            "queryClause": "isadmin",
+            "isQueryClauseRaw": false,
+            "canQuery": true,
+            "queryOperators": [],
+            "defaultQueryOperator": null,
+            "orderClause": "isadmin",
+            "isOrderClauseRaw": false,
+            "canOrder": true,
+            "filterList": [
+                {
+                    "value": 0,
+                    "text": "No"
+                },
+                {
+                    "value": 1,
+                    "text": "Yes"
+                }
+            ],
+            "filterListQuery": null,
+            "filterListQueryLocalKey": null,
+            "filterListQueryPrimaryKey": null,
+            "filterListQueryDescriptor": null,
+            "fieldId": "isadmin",
+            "fieldAccessPath": [
+                "isadmin"
+            ],
+            "levelOfDetail": 1,
+            "width": 50,
+            "fieldName": "isadmin",
+            "dataType": "boolean",
+            "label": "Admin",
+            "shortLabel": null
+        },
+        "email": {
+            "relationalQuery": false,
+            "relationshipNames": [],
+            "isAccessorField": false,
+            "isAggregate": false,
+            "queryClause": "email",
+            "isQueryClauseRaw": false,
+            "canQuery": true,
+            "queryOperators": [],
+            "defaultQueryOperator": null,
+            "orderClause": "email",
+            "isOrderClauseRaw": false,
+            "canOrder": true,
+            "filterList": [],
+            "filterListQuery": null,
+            "filterListQueryLocalKey": null,
+            "filterListQueryPrimaryKey": null,
+            "filterListQueryDescriptor": null,
+            "fieldId": "email",
+            "fieldAccessPath": [
+                "email"
+            ],
+            "levelOfDetail": 1,
+            "width": 50,
+            "fieldName": "email",
+            "dataType": "text",
+            "label": "Email",
+            "shortLabel": null
+        },
+        "company.companyname": {
+            "relationalQuery": true,
+            "relationshipNames": [
+                "company"
+            ],
+            "isAccessorField": false,
+            "isAggregate": false,
+            "queryClause": "companyname",
+            "isQueryClauseRaw": false,
+            "canQuery": true,
+            "queryOperators": [],
+            "defaultQueryOperator": null,
+            "orderClause": "companyname",
+            "isOrderClauseRaw": false,
+            "canOrder": false,
+            "filterList": [
+                {
+                    "fakecompanyid": 1,
+                    "companyname": "Hane and Sons",
+                    "contractmonths": 20
+                },
+                {
+                    "fakecompanyid": 2,
+                    "companyname": "Osinski Group",
+                    "contractmonths": 12
+                },
+                {
+                    "fakecompanyid": 3,
+                    "companyname": "Turner, Huels and Koelpin",
+                    "contractmonths": 29
+                }
+            ],
+            "filterListQuery": {},
+            "filterListQueryLocalKey": "fakecompanyid",
+            "filterListQueryPrimaryKey": "fakecompanyid",
+            "filterListQueryDescriptor": "companyname",
+            "fieldId": "company.companyname",
+            "fieldAccessPath": [
+                "company",
+                "companyname"
+            ],
+            "levelOfDetail": 1,
+            "width": 50,
+            "fieldName": "companyname",
+            "dataType": "text",
+            "label": "Company name",
+            "shortLabel": null
+        }
+    }
+}
+
+```
+
 
 
 
