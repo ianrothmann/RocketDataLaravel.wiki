@@ -1,12 +1,26 @@
 The `ManipulationDefinition` class provides the definition for the `ManipulationHandler` class.
 
+
+
+## Example
+
+This definition
 ```php
 
+        $def=new ManipulationDefinition(Fakeperson::class);
 
+        $def->addField(new EditableField('name','text','Name'))
+            ->addField((new EditableField('email','text','Email')))
+            ->addRelationField((new BelongsToField('profilepic','image','Profile picture')))
+            ->addRelationField((new BelongsToManyField('files','file','Files')));
+
+
+        $def->subModel('company')
+                ->addField((new EditableField('companyname','text','Name')))
+                ->addField((new EditableField('contractmonths','text','Name')));
 ```
+typically returns
 
-
-The definition typically returns:
 ```json
 {
     "fields": {
