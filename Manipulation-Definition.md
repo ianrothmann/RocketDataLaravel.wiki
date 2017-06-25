@@ -1,6 +1,39 @@
 The `ManipulationDefinition` class provides the definition for the `ManipulationHandler` class.
 
+## Fields
 
+### Attributes
+Attributes are specified using the `EditableField` class. Constructor takes:
+`$fieldName, $dataType, $label`
+
+```php
+        $field=new EditableField('email','text','Email address');        
+        $field->addValidator('email')
+              ->optional(false) //default false
+              ->readOnly(false) //default false
+              ->canAdd(true) //default true
+              ->canEdit(true)  //default true
+              ->setShortLabel('Email');
+```
+
+### Relationship Fields
+Relationship fields have all the `EditableField` methods, but the relationship name is specified instead of the field name.
+
+#### BelongsToField
+Constructor takes `$relationshipName, $dataType, $label`. It is used on BelongsTo relationships. Typically to generate a drop down on client side.
+
+It needs to have a value query, specified with the id column name and the description column name in the value array / collection.
+
+```php
+$field=new BelongsToField('company','image','Profile picture'))
+           ->setValues(Fakecompany::all(),'fakecompanyid','companyname');
+```
+
+#### BelongsToManyField
+Constructor takes `$relationshipName, $dataType, $label`
+
+
+## Sub-models
 
 ## Example
 
