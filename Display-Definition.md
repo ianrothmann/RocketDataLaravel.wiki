@@ -19,6 +19,7 @@ Any column in a query could be defined as a `QueryableDisplayField` with `$field
 * `canQuery` and `canOrder` defines whether these operations are possible.
 * `addFilterListItem`  adds the values to a filter list, useful for `enum` or `boolean` data types.  **Please note it currently does not replace the value during selection. This must be done client side.**
 * setFilterListQuery populates the FilterList from a query. It takes `$filterListQueryLocalKey, $filterListQueryPrimaryKey, $filterListQueryDescriptor` additional params.
+* `setQueryOperators` to define which query operations are possible. There is a list of constants in `FieldFilter` to use. By default it will use the `[0]` array item, but you can also specify `setDefaultQueryOperator`.
 * There are other methods like `setShortLabel`, `setLevelOfDetail(number)`
 ```php
 ->addField((new QueryableDisplayField('email','text','Email'))
@@ -27,6 +28,8 @@ Any column in a query could be defined as a `QueryableDisplayField` with `$field
                 ->setOrderClause('email')
                 ->canQuery(true)
                 ->canOrder(true)
+                ->setQueryOperators([FieldFilter::CONTAINS,FieldFilter::STARTSWITH])
+                ->setDefaultQueryOperator(FieldFilter::STARTSWITH)
             )
 
 ->addField((new QueryableDisplayField('isadmin','boolean','Admin'))
@@ -38,6 +41,20 @@ Any column in a query could be defined as a `QueryableDisplayField` with `$field
                         ->setFilterListQuery(Fakecompany::query(),'fakecompanyid','fakecompanyid','companyname')
 
             )
+```
+#### Field filters
+```php
+    const EQ='eq';
+    const GT='gt';
+    const GTE='gte';
+    const LT='lt';
+    const LTE='lte';
+    const CONTAINS='contains';
+    const STARTSWITH='startswith';
+    const ENDSWITH='endswith';
+    const BEFORE='lt';
+    const AFTER='gt';
+    const IN='IN';
 ```
 
 ## Model Attributes
