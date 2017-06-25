@@ -102,6 +102,7 @@ $def=new DisplayDefinition($query);
                 $record->name.='!';
                 return $record;
             });
+            return $def;
 ```
 
 results in
