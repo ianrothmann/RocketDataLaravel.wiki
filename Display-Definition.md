@@ -80,6 +80,23 @@ Any column in a query could be defined as a `QueryableDisplayField` with `$field
 * **Please note that `orderBy` is not possible for these relationship column types** 
 * Also, for very large record sets it would be better to use `join` and specify them manually as `QueryableDisplayField`. * The display itself should be handled client side (aggregation etc.)
 
+You can also specify relationships within relationships, but calling `addRelationship` multiple times on the `ModelDisplayField`
+
+```php
+        $query=Fakecompany::where('fakecompanyid','>',50);
+        $def=new DisplayDefinition($query);
+        $def->addField((new QueryableDisplayField('companyname','text','Name')))
+            ->addField(
+                (new ModelDisplayField('name','text','Chairman name'))
+                    ->addRelationship('chairman')
+             )
+            ->addField(
+                (new ModelDisplayField('originalfilename','text','Chairman Pic'))
+                    ->addRelationship('chairman')
+                    ->addRelationship('profilepic')
+             )
+```
+
 ## Accessors in Models
 ```php
 
