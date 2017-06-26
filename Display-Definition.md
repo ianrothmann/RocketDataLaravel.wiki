@@ -95,6 +95,11 @@ Specify a function that gets called on each record after the data is selected.
 ```
 
 # Page size options
+```php
+->setPageSizeOptions([20,50,100],50);
+```
+
+`$pageSizeOptions,$defaultPageSize`
 
 # Example
 
