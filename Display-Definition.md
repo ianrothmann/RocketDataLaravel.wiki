@@ -98,9 +98,16 @@ You can also specify relationships within relationships, but calling `addRelatio
 ```
 
 ## Accessors in Models
-```php
+If you have an accessor in your model:
 
+```php
+public $appends=['namewithemail']; 
+public function getNamewithemailAttribute(){
+        return $this->name.' '.$this->email;
+ }
 ```
+You can specify it as a `QueryableDisplayField`, just be sure to specify a query clause to make where statements work. For instance `->setRawQueryClause('concat(name," ",email)')`. If it is a complex accessor, just set `->canQuery(false)` on the field.
+
 
 # Value modifier closure
 Specify a function that gets called on each record after the data is selected.
