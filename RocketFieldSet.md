@@ -81,6 +81,8 @@ For belongsToMany relationships
 ```php
 ->multiSelect($relationshipName, $label)
 ```
+You can use `validateMinCount` and `validateMaxCount` to set min and max number of items selected.
+
 ### File
 belongsTo with the file table. Creates a single file uploader.
 
@@ -91,9 +93,10 @@ belongsTo with the file table. Creates a single file uploader.
 ### Files
 For belongsToMany relations with the file table. This creates a multi-uploader.
 ```php
-files->($fieldName, $label, $fileOrder=true, $fileOrderField='fileorder')
+->files($fieldName, $label, $fileOrder=true, $fileOrderField='fileorder')
 ```
 The fileOrderField is a pivot column that stores the order when dragging files.
+You can use `validateMinCount` and `validateMaxCount` to set min and max number of files.
 
 ### Image
 belongsTo with the file table for images. This creates a single uploader, displays images and previews, and will handle thumbnails too.
@@ -107,6 +110,7 @@ For belongsToMany relations with the file table for images. This creates a multi
 images->($fieldName, $label, $fileOrder=true, $fileOrderField='fileorder')
 ```
 The fileOrderField is a pivot column that stores the order when dragging files.
+You can use `validateMinCount` and `validateMaxCount` to set min and max number of files.
 
 ## Validators
 The following client side validators are available on EditableField:
