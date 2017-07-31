@@ -6,21 +6,56 @@ The mentioned functional all return a descendant of type `EditableField` or `Rel
 
 ```php
  ->setShortLabel('Email')
- ->
+ ->validate... //Fully described below
 ```
 ## Field types
-```php
-->text($fieldName, $label)
-->dateTime($fieldName, $dateLabel, $timeLabel)
-```
-## Text fields
 
+### Text fields
+Normal text inputs.
 ```php
 $meta->text($fieldName, $label)
 ->
 ```
-
 Returns a RocketTextField instance.
+
+### Rich Text fields
+HTML inputs
+```php
+$meta->richText($fieldName, $label)
+->
+```
+returns RocketRichTextField instance
+
+### Long Text fields
+Textarea inputs (not rich)
+```php
+$meta->longText($fieldName, $label)
+```
+returns RocketLongTextField instance
+
+### Boolean inputs
+```php
+$meta->bool($fieldName, $label, $trueValue='Yes', $falseValue='No')
+```
+
+### Enum inputs
+```php
+$meta->enum($fieldName, $label)
+->addValue($id,$text)
+->addValue($id,$text)
+->addValue($id,$text);
+```
+Add all values with addValue.
+
+### Currency inputs
+```php
+$meta->currency($fieldName, $label, $currencySymbol)
+```
+### Number inputs
+```php
+$meta->number($fieldName, $label)
+```
+Pre-validated as numeric.
 
 ## Validators
 The following client side validators are available on EditableField:
@@ -47,6 +82,23 @@ The following client side validators are available on EditableField:
 ->validateMinCount($count) //Validate array length >= $count
 ->validateMaxCount($count) //Validate array length <= $count
 ```
+
+Server side validators could also be specified as closure functions:
+```php
+ ->validateServerSide(function($value,$person,$formData){
+                 $query=Fakeperson::whereEmail($value);
+                 if($person){
+                     $query->where('fakepersonid','!=',$person->fakepersonid);
+                 }
+                 if($query->count()==0){
+                     return true;
+                 }else{
+                     return 'The email address already exists.';
+                 }
+             })
+```
+It receives the column value `$value`, $model and the full form data as the 3rd parameter.
+It should return true or a message.
 
 
 
