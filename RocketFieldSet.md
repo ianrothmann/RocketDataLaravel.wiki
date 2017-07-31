@@ -9,12 +9,12 @@ The mentioned functional all return a descendant of type `EditableField` or `Rel
  ->validate... //Fully described below
 ```
 ## Field types
+The different field types already have default displayQueryOperators. You can add more like this` $this->addDisplayQueryOperator(FieldFilter::EQ)`. Many of them have default validators too.
 
 ### Text fields
 Normal text inputs.
 ```php
 $meta->text($fieldName, $label)
-->
 ```
 Returns a RocketTextField instance.
 
@@ -51,11 +51,63 @@ Add all values with addValue.
 ```php
 $meta->currency($fieldName, $label, $currencySymbol)
 ```
+Pre-validated as decimal (2).
+
 ### Number inputs
 ```php
 $meta->number($fieldName, $label)
 ```
 Pre-validated as numeric.
+
+### Date and time
+
+```php
+->date($fieldName, $label='Date')
+->time($fieldName, $label='Time')
+->dateTime($fieldName, $dateLabel, $timeLabel)
+```
+All three these types are stored as timestamps. DateTime creates 2 inputs in rocketform, one for the date and the other for the time.
+
+## Relationship field types
+All extending `RelationField` through `BelongsToManyField` or `BelongsToField`.
+
+### Select
+For belongsTo relationships
+```php
+->select($relationshipName, $label)
+```
+
+### Multi-select
+For belongsToMany relationships
+```php
+->multiSelect($relationshipName, $label)
+```
+### File
+belongsTo with the file table. Creates a single file uploader.
+
+```php
+->file($relationshipName, $label='File')
+```
+
+### Files
+For belongsToMany relations with the file table. This creates a multi-uploader.
+```php
+->($fieldName, $label, $fileOrder=true, $fileOrderField='fileorder')
+```
+The fileOrderField is a pivot column that stores the order when dragging files.
+
+### Image
+belongsTo with the file table for images. This creates a single uploader, displays images and previews, and will handle thumbnails too.
+```php
+->image($relationshipName, $label='Image')
+```
+
+### Images
+For belongsToMany relations with the file table for images. This creates a multi-uploader, displays images and previews, and will handle thumbnails too.
+```php
+->($fieldName, $label, $fileOrder=true, $fileOrderField='fileorder')
+```
+The fileOrderField is a pivot column that stores the order when dragging files.
 
 ## Validators
 The following client side validators are available on EditableField:
