@@ -8,6 +8,8 @@ The mentioned functional all return a descendant of type `EditableField` or `Rel
  ->setShortLabel('Email')
  ->validate... //Fully described below
 ```
+* Short labels are used whenever space are limited (like in tables).
+
 ## Field types
 The different field types already have default displayQueryOperators. You can add more like this` $this->addDisplayQueryOperator(FieldFilter::EQ)`. Many of them have default validators too.
 
