@@ -30,3 +30,51 @@ $meta->text('mobile','Mobile number')
 
 For more information, see RocketFieldSet documentation.
 
+## Example
+
+```php
+ public function modelMeta(RocketFieldSet $meta){
+        $meta->text('name','Name');
+
+        $meta->text('email','Email address')
+             ->validateEmail()
+             ->validateServerSide(function($value,$person,$formData){
+                 $query=Fakeperson::whereEmail($value);
+                 if($person){
+                     $query->where('fakepersonid','!=',$person->fakepersonid);
+                 }
+                 if($query->count()==0){
+                     return true;
+                 }else{
+                     return 'The email address already exists.';
+                 }
+             })
+             ->setShortLabel('Email');
+
+
+
+        $meta->text('mobile','Mobile number')
+             ->setShortLabel('Mobile');
+
+        $meta->text('city','City');
+        $meta->richText('country','Country');
+        $meta->longText('address','Address');
+
+        $meta->currency('longitude','Balance', 'R');
+        $meta->dateTime('lastpaid','Last paid date', 'Last paid time');
+        $meta->date('contractfrom','Contract from');
+        $meta->time('startswork','Starts work at')
+             ->setShortLabel('starts');
+
+        $meta->bool('isadmin','Administrator');
+        $meta->select('company','Current company');
+        $meta->image('profilepic','Profile Picture')
+             ->withThumbnail(256,256);
+
+
+        $meta->files('files','Attachments');
+        $meta->multiSelect('companyhistory','Companies worked at');
+        //$meta->dateTime('lastpaid','Last paid date','Last paid time');
+    }
+```
+
