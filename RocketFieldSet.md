@@ -92,7 +92,7 @@ belongsTo with the file table. Creates a single file uploader.
 ### Files
 For belongsToMany relations with the file table. This creates a multi-uploader.
 ```php
-->($fieldName, $label, $fileOrder=true, $fileOrderField='fileorder')
+files->($fieldName, $label, $fileOrder=true, $fileOrderField='fileorder')
 ```
 The fileOrderField is a pivot column that stores the order when dragging files.
 
@@ -105,7 +105,7 @@ belongsTo with the file table for images. This creates a single uploader, displa
 ### Images
 For belongsToMany relations with the file table for images. This creates a multi-uploader, displays images and previews, and will handle thumbnails too.
 ```php
-->($fieldName, $label, $fileOrder=true, $fileOrderField='fileorder')
+images->($fieldName, $label, $fileOrder=true, $fileOrderField='fileorder')
 ```
 The fileOrderField is a pivot column that stores the order when dragging files.
 
