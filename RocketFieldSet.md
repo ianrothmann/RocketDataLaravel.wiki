@@ -90,7 +90,12 @@ belongsTo with the file table. Creates a single file uploader.
 
 ```php
 ->file($relationshipName, $label='File')
+->processFileWith(function($file_contents){
+//must return
+return $file_contents;
+});
 ```
+Be careful with the fileprocessor, this causes the file to be loaded into memory entirely, which might be a problem for very large files.
 
 ### Files
 For belongsToMany relations with the file table. This creates a multi-uploader.
@@ -99,17 +104,34 @@ For belongsToMany relations with the file table. This creates a multi-uploader.
 ```
 The fileOrderField is a pivot column that stores the order when dragging files.
 You can use `validateMinCount` and `validateMaxCount` to set min and max number of files.
+Fileprocessor also works here
 
 ### Image
 belongsTo with the file table for images. This creates a single uploader, displays images and previews, and will handle thumbnails too.
 ```php
 ->image($relationshipName, $label='Image')
+->withThumbnail($thumbnailMaxWidth,$thumbnailMaxHeight)
+->setMaxHeight($maxHeight)
+->setMaxWidth($maxWidth)
+->processImageWith(function(Image $image){
+ //Intervention Image object
+//Must return
+return $image;
+});
 ```
 
 ### Images
 For belongsToMany relations with the file table for images. This creates a multi-uploader, displays images and previews, and will handle thumbnails too.
 ```php
-images->($fieldName, $label, $fileOrder=true, $fileOrderField='fileorder')
+->images($fieldName, $label, $fileOrder=true, $fileOrderField='fileorder')
+->withThumbnail($thumbnailMaxWidth,$thumbnailMaxHeight)
+->setMaxHeight($maxHeight)
+->setMaxWidth($maxWidth)
+->processImageWith(function(Image $image){
+ //Intervention Image object
+//Must return
+return $image;
+});
 ```
 The fileOrderField is a pivot column that stores the order when dragging files.
 You can use `validateMinCount` and `validateMaxCount` to set min and max number of files.
