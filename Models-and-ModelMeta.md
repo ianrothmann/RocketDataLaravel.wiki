@@ -17,11 +17,16 @@ At the top, where you would specify other model properties like timestamps etc.
 where name is the fieldname / column in the database.
 
 ## ModelMeta
-
-Model meta is specified in a function inside the model. Rocket model requires its implementation.
+Model meta is specified in a function inside the model. Rocket model requires its implementation. For each field in the model, you can specify its label, data type, default validators and other properties. This is not only done for database columns, but also for relationships.
 
 ```php
 public function modelMeta(RocketFieldSet $meta){
+$meta->text('name','Name');
+$meta->text('mobile','Mobile number')
+             ->setShortLabel('Mobile');
 ...
 }
 ```
+
+For more information, see RocketFieldSet documentation.
+
