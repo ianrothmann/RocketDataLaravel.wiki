@@ -22,7 +22,6 @@ Returns a RocketTextField instance.
 HTML inputs
 ```php
 $meta->richText($fieldName, $label)
-->
 ```
 returns RocketRichTextField instance
 
