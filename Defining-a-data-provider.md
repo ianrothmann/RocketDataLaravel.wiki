@@ -1,4 +1,3 @@
-# Defining a data provider
 The data provider is a fluent interface that automatically implements the model default meta (thus saving code). The model meta could be overridden in the controller if custom functionality is needed. It could even go so far that a custom display definition could be provided.
 
 ## Defining the route
@@ -40,6 +39,12 @@ public function rocketCrudTableDataProvider(Request $request){
             })
 ... [MORE HERE]
     }
+```
+
+Any other complex queries would require a custom display definition. It would support most types of queries, group by etc. Please see `$displayDefinition` for more information.
+
+```php
+->withDisplayDefinition($displayDefinition)
 ```
 
 ## Defining the fields
