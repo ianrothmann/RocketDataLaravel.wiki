@@ -49,7 +49,65 @@ Any other complex queries would require a custom display definition. It would su
 
 ## Defining the fields
 
+If the purpose is to display the field, view the field, edit and add the field you may use
+`->with('fieldname')` or `->with(['fieldname1','fieldname2'])`
+
 ### Fields for specific purposes
+Only for display:
+`->withListOnly`
+
+Only for display and view
+`->withListViewOnly`
+
+Only for view:
+`->withViewOnly`
+
+Only for display and view
+`->withListViewOnly`
+
+Only for view, edit and add
+`->withViewEditAddOnly`
+
+Only for edit
+`->withEditOnly`
+
+Only for add
+`->withAddOnly`
+
+
+### Overriding meta
+All of the beforementioned functions take a first parameter `$fieldIdOrArray` and a closure as a second parameter. The closure receives the field definition as a parameter. This depends on the field type (see Fieldset documentation).
+
+You can override the metadata inside the field.
+
+Here are some examples:
+```php
+->with('profilepic',function(RocketImageField $image){
+                $image->processImageWith(function(Image $image){
+                            return $image->blur(50);
+                      })
+                    ->setDisk('public')
+                    ->setDirectory('uploadedfiles');
+            })
+            ->with('files',function(RocketFilesField $field){
+                $field->processFileWith(function($filecontents){
+                    return $filecontents;
+                });
+            })
+```
+
+### Groups
+Groups are used to group inputs in view, edit and add.
+
+Specify `->openGroup($groupName,$label,$description='')`, add the fields and call `closeGroup`. CloseGroup is not necessary of another group is opened.
+
+For instance:
+
+```php
+ ->openGroup('about','About the employee')
+  ->withViewEditAddOnly(['companyhistory', 'isadmin', 'lastpaid'])
+ ->openGroup('filesgroup','Files','Instructions')
+```
 
 ## Serving the request
 The `$request` should be returned with the `->serve($request)' method.
@@ -61,6 +119,73 @@ The `$request` should be returned with the `->serve($request)' method.
             ->with(['profilepic','name'])
             ->serve($request);
     }
+```
+
+## Event hooks
+You can specify a number of event hooks as part of the fluent interface.
+
+### Create
+```php
+->beforeCreate(function($data){
+//$data is an assoc array with the form data
+})
+->afterCreate(function($model){
+//$model is an instance of the model just created
+})
+```
+
+### Update
+```php
+->beforeUpdate(function($data){
+//$data is an assoc array with the form data
+})
+->afterUpdate(function($model){
+//$model is an instance of the model just created
+})
+```
+### Get during view
+```php
+->afterGet(function($record,$model){
+//$record of teh record as defined in the manipulation definition
+//$model is the full model just selected
+})
+```
+### Delete
+```php
+->beforeDelete(function($model){
+//$model is the model to be deleted
+})
+->afterDelete(function($id){
+//$id is the is of the model just deleted
+})
+```
+
+
+# Full Example
+```php
+ return Fakeperson::rocketDefinition()
+            ->listAllRecords()
+            ->with(['name','email','company'])
+            ->openGroup('about','About the employee')
+              ->withViewEditAddOnly(['companyhistory', 'isadmin', 'lastpaid'])
+            ->openGroup('filesgroup','Files','Instructions')
+            ->with('profilepic',function(RocketImageField $image){
+                $image->processImageWith(function(Image $image){
+                            return $image->blur(50);
+                      })
+                    ->setDisk('public')
+                    ->setDirectory('uploadedfiles');
+            })
+            ->with('files',function(RocketFilesField $field){
+                $field->processFileWith(function($filecontents){
+                    return $filecontents;
+                });
+            })
+            ->beforeUpdate(function($data){
+                $data['name'].='!';
+                return $data;
+            })
+            ->serve($request);
 ```
 
 
