@@ -1,9 +1,10 @@
 # Rocket Data
 * [Home][home]
-* [Technical documentation][techdocs]
-* [User manual][usermanual]
-
-# Inner workings
+## Model Configuration
+* [Models and Model Meta][modelmeta]
+## Fields
+* [Fields and RocketFieldSet][rocketfieldset]
+# Advanced Topics
 ## Display
 * [The Display Package][displaypackage]
 * [Display Definition][displaydef]
@@ -13,8 +14,9 @@
 * [Manipulation Definition][manpdef]
 
 
-[home]: https://github.com/myproject/wiki/Home
-[techdocs]: https://github.com/myproject/wiki/Technical-documentation
+[home]: https://github.com/ianrothmann/RocketDataLaravel/wiki
+[modelmeta]: https://github.com/ianrothmann/RocketDataLaravel/wiki/Models-and-ModelMeta
+[rocketfieldset]: https://github.com/ianrothmann/RocketDataLaravel/wiki/RocketFieldSet
 [displaypackage]: https://github.com/ianrothmann/RocketDataLaravel/wiki/Display-Query-Handler
 [displaydef]:https://github.com/ianrothmann/RocketDataLaravel/wiki/Display-Definition
 [displayq]: https://github.com/ianrothmann/RocketDataLaravel/wiki/Display-Query-Handler
