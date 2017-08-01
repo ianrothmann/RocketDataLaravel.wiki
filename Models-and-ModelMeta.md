@@ -28,7 +28,7 @@ $meta->text('mobile','Mobile number')
 }
 ```
 
-For more information, see RocketFieldSet documentation.
+For more information, see [RocketFieldSet documentation](https://github.com/ianrothmann/RocketDataLaravel/wiki/RocketFieldSet).
 
 ## Example
 
