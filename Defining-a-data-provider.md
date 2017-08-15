@@ -126,27 +126,32 @@ You can specify a number of event hooks as part of the fluent interface.
 
 ### Create
 ```php
-->beforeCreate(function($data){
+->beforeCreate(function(&$data, &$model){
 //$data is an assoc array with the form data
+//$model is a newly created, empty instance of the model. The data object will be transferred to the model after running this event hook.
 })
 ->afterCreate(function($model){
 //$model is an instance of the model just created
 })
 ```
 
+**Very important**  `beforeCreate` MUST receive the parameters by reference. This is where you should hook into to insert hidden fields. Attach them directly to the model.
+
 ### Update
 ```php
-->beforeUpdate(function($data){
+->beforeUpdate(function(&$data){
 //$data is an assoc array with the form data
 })
 ->afterUpdate(function($model){
 //$model is an instance of the model just created
 })
 ```
+**Very important**  `beforeUpdate` MUST receive the `data` parameter by reference.
+
 ### Get during view
 ```php
 ->afterGet(function($record,$model){
-//$record of teh record as defined in the manipulation definition
+//$record of the record as defined in the manipulation definition
 //$model is the full model just selected
 })
 ```
