@@ -139,10 +139,10 @@ You can specify a number of event hooks as part of the fluent interface.
 
 ### Update
 ```php
-->beforeUpdate(function(&$data){
+->beforeUpdate(function(&$data, &$model){
 //$data is an assoc array with the form data
 })
-->afterUpdate(function($model){
+->afterUpdate(function($model,$original_model){
 //$model is an instance of the model just created
 })
 ```
